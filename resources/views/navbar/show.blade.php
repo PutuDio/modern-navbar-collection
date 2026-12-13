@@ -13,7 +13,7 @@
     $fw = $mobile ? 390 : $navbar->preview_width;
     $fh = $mobile ? 844 : $navbar->preview_height;
 @endphp
-<div class="relative mt-6 overflow-hidden rounded-xl border border-neutral-800 bg-[#101417] bg-[linear-gradient(#ffffff10_1px,transparent_1px),linear-gradient(90deg,#ffffff10_1px,transparent_1px)] bg-[size:28px_28px]"
+<div class="relative mt-6 overflow-hidden rounded-xl border border-neutral-800 bg-[#101417] bg-[linear-gradient(#ffffff10_1px,transparent_1px),linear-gradient(90deg,#ffffff10_1px,transparent_1px)] bg-size-[28px_28px]"
      style="{{ $mobile ? 'height: 760px' : 'aspect-ratio: '.$fw.' / '.$fh }}"
      data-frame-w="{{ $fw }}"
      data-frame-h="{{ $fh }}">

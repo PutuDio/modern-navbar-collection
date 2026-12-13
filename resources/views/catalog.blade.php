@@ -35,7 +35,7 @@
             $fh = $mobile ? 844 : $navbar->preview_height;
         @endphp
         <article class="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden {{ $mobile ? '' : 'lg:col-span-full' }}">
-            <div class="relative overflow-hidden bg-[#101417] bg-[linear-gradient(#ffffff10_1px,transparent_1px),linear-gradient(90deg,#ffffff10_1px,transparent_1px)] bg-[size:28px_28px]"
+            <div class="relative overflow-hidden bg-[#101417] bg-[linear-gradient(#ffffff10_1px,transparent_1px),linear-gradient(90deg,#ffffff10_1px,transparent_1px)] bg-size-[28px_28px]"
                  style="{{ $mobile ? 'height: 420px' : 'aspect-ratio: '.$fw.' / '.$fh }}"
                  data-frame-w="{{ $fw }}"
                  data-frame-h="{{ $fh }}">
