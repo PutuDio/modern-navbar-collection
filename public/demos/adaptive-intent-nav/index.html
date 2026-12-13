@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Adaptive Intent Nav</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="adaptive-nav" aria-label="Navigasi adaptif">
+        <a class="brand" href="#home" aria-label="Navi, beranda">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">NAVI<span>/</span>01</span>
+        </a>
+        <div class="nav-links" aria-label="Halaman yang disarankan">
+          <button type="button" class="nav-link active" aria-pressed="true">Discover</button>
+          <button type="button" class="nav-link" aria-pressed="false">Projects</button>
+          <button type="button" class="nav-link" aria-pressed="false">Studio</button>
+        </div>
+        <span class="nav-status"><span aria-hidden="true"></span> ADAPTIVE</span>
+      </nav>
+
+      <section class="intent-panel" aria-labelledby="intent-title">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> INTENT-LED NAVIGATION <span class="demo-tag">LOCAL DEMO</span></div>
+        <h1 id="intent-title">Where do you want to go?</h1>
+        <p class="description">Tell us what you need. The menu reshapes around your next step.</p>
+
+        <form class="intent-form" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="intent-input" type="search" autocomplete="off" placeholder="Try “I want to hire a designer”…" aria-label="Apa yang ingin Anda cari?" />
+          <button class="submit-button" type="submit" aria-label="Cari tujuan">↗</button>
+        </form>
+
+        <div class="suggestions" aria-label="Contoh kebutuhan">
+          <span class="suggestion-label">TRY</span>
+          <button type="button" data-prompt="Show me your work">Explore work</button>
+          <button type="button" data-prompt="I need pricing">See pricing</button>
+          <button type="button" data-prompt="Talk to your team">Talk to us</button>
+        </div>
+      </section>
+
+      <div class="response-row" aria-live="polite">
+        <div class="response-mark" aria-hidden="true">↳</div>
+        <div class="response-copy">
+          <span class="response-label">SUGGESTED PATH</span>
+          <p id="response-text">A good place to begin: <strong>explore the work</strong>.</p>
+        </div>
+        <span class="intent-code" id="intent-code">MODE / DISCOVER</span>
+      </div>
+      <p class="footnote">A responsive menu concept · no sign-in or network required</p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

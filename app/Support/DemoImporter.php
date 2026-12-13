@@ -14,30 +14,36 @@ class DemoImporter
         'gif', 'webp', 'svg', 'woff', 'woff2', 'ttf',
     ];
 
-    public static function apply(array $data): array
+    public static function apply(array $data, bool $isNew = false): array
     {
         $upload = $data['demo_zip'] ?? null;
         unset($data['demo_zip']);
-
+    
         if (is_array($upload)) {
             $upload = reset($upload) ?: null;
         }
-
+    
         if (! $upload) {
+            if ($isNew) {
+                throw ValidationException::withMessages([
+                    'data.demo_zip' => 'Navbar baru wajib punya ZIP demo.',
+                ]);
+            }
+        
             return $data;
         }
-
+    
         $zipPath = Storage::disk('local')->path($upload);
         $target = public_path("demos/{$data['slug']}");
-
+    
         [$html, $css, $js] = self::extract($zipPath, $target);
-
+    
         $data['code_html'] = $html;
         $data['code_css'] = $css;
         $data['code_js'] = $js;
-
+    
         Storage::disk('local')->delete($upload);
-
+    
         return $data;
     }
 
