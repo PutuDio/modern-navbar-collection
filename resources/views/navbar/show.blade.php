@@ -8,9 +8,16 @@
 <h1 class="text-3xl font-bold mt-4">{{ $navbar->title }}</h1>
 <p class="text-neutral-400 mt-2">{{ $navbar->description_long }}</p>
 
-<div class="mt-6 rounded-xl overflow-hidden border border-neutral-800 aspect-video"
-     style="background-color:#101417; background-image:linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px); background-size:28px 28px;">
-    <iframe src="{{ $navbar->demo_url }}" class="w-full h-full border-0" title="Demo {{ $navbar->title }}"></iframe>
+@php
+    $mobile = $navbar->preview_mode === 'mobile';
+    $fw = $mobile ? 390 : $navbar->preview_width;
+    $fh = $mobile ? 844 : $navbar->preview_height;
+@endphp
+<div class="relative mt-6 overflow-hidden rounded-xl border border-neutral-800 bg-[#101417] bg-[linear-gradient(#ffffff10_1px,transparent_1px),linear-gradient(90deg,#ffffff10_1px,transparent_1px)] bg-[size:28px_28px]"
+     style="{{ $mobile ? 'height: 760px' : 'aspect-ratio: '.$fw.' / '.$fh }}"
+     data-frame-w="{{ $fw }}"
+     data-frame-h="{{ $fh }}">
+    <iframe src="{{ $navbar->demo_url }}" class="absolute top-0 left-0 origin-top-left border-0" title="Demo {{ $navbar->title }}"></iframe>
 </div>
 
 <div class="mt-10 space-y-6">

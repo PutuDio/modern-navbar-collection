@@ -29,11 +29,18 @@
 
 <section class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     @forelse ($navbars as $navbar)
-        <article class="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden">
-            <div class="aspect-video"
-                 style="background-color:#101417; background-image:linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px); background-size:28px 28px;">
+        @php
+            $mobile = $navbar->preview_mode === 'mobile';
+            $fw = $mobile ? 390 : $navbar->preview_width;
+            $fh = $mobile ? 844 : $navbar->preview_height;
+        @endphp
+        <article class="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden {{ $mobile ? '' : 'lg:col-span-full' }}">
+            <div class="relative overflow-hidden bg-[#101417] bg-[linear-gradient(#ffffff10_1px,transparent_1px),linear-gradient(90deg,#ffffff10_1px,transparent_1px)] bg-[size:28px_28px]"
+                 style="{{ $mobile ? 'height: 420px' : 'aspect-ratio: '.$fw.' / '.$fh }}"
+                 data-frame-w="{{ $fw }}"
+                 data-frame-h="{{ $fh }}">
                 <iframe src="{{ $navbar->demo_url }}" loading="lazy" title="Preview {{ $navbar->title }}"
-                        class="w-full h-full border-0"></iframe>
+                        class="absolute top-0 left-0 origin-top-left border-0"></iframe>
             </div>
             <div class="p-4">
                 <h2 class="font-semibold">{{ $navbar->title }}</h2>

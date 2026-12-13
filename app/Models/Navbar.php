@@ -8,6 +8,7 @@ class Navbar extends Model
 {
     protected $fillable = [
         'slug', 'title', 'category', 'category_label', 'tech',
+        'preview_mode', 'preview_width', 'preview_height',
         'description_short', 'description_long', 'keywords',
         'code_html', 'code_css', 'code_js',
         'order', 'is_featured', 'is_published',
