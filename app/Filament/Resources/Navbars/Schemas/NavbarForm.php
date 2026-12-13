@@ -74,7 +74,8 @@ class NavbarForm
                         TextInput::make('order')
                             ->label('Urutan')
                             ->numeric()
-                            ->default(0),
+                            ->default(0)
+                            ->dehydrateStateUsing(fn ($state): int => filled($state) ? (int) $state : 0),
 
                         Toggle::make('is_featured')
                             ->label('Featured'),
@@ -85,7 +86,7 @@ class NavbarForm
                     ]),
 
                 Section::make('File Demo')
-                    ->description('Upload ZIP berisi index.html, styles.css, dan script.js (file langsung di dalam ZIP, bukan di dalam folder). Sistem akan menyalin file dan mengisi kode otomatis.')
+                    ->description('Upload ZIP berisi index.html, styles.css, dan script.js (langsung di root ZIP atau di dalam 1 folder). Sistem akan menyalin file dan mengisi kode otomatis.')
                     ->schema([
                         FileUpload::make('demo_zip')
                             ->label('ZIP demo')
